@@ -104,29 +104,48 @@ function App() {
     }
   }
 
-  async function deleteTask(id) {
-    const response = await fetch(`http://localhost:3000/tasks/${id}`, {
-        method: 'DELETE'
-    });
-
-    if (!response.ok) {
-        alert('Não foi possível excluir a tarefa.');
-        return;
-    }
-
-    setTasks((currentTasks) =>
-        currentTasks.filter((item) => item.id !== id)
-    );
-
-    if (editingId === id) {
-        cancelEdit();
-    }
-  }
-
   function startEdit(item) {
     setEditingId(item.id);
     setEditTitle(item.title);
     setEditDeadline(item.deadline);
+  }
+
+  async function saveEdit(id) {
+    if (editTitle.trim() === '') {
+        alert('O título da tarefa não pode ficar vazio.');
+        return;
+    }
+
+    try {
+        const response = await fetch(`http://localhost:3000/tasks/${id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                title: editTitle,
+                deadline: editDeadline
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error('Não foi possível atualizar a tarefa.');
+        }
+
+        const updatedTask = await response.json();
+
+        setTasks((currentTasks) =>
+            currentTasks.map((item) =>
+                item.id === id ? updatedTask : item
+            )
+        );
+
+        cancelEdit();
+
+    } catch (error) {
+        console.error('Erro ao editar tarefa:', error);
+        alert('Não foi possível salvar as alterações.');
+    }
   }
 
   async function deleteTask(id) {

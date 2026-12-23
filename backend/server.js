@@ -26,11 +26,6 @@ app.get('/tasks', (req, res) => {
     })));
 });
 
-// Listar todas as tarefas
-app.get('/tasks', (req, res) => {
-    res.json(tasks);
-});
-
 // Cadastrar uma nova tarefa
 app.post('/tasks', (req, res) => {
     const { title, deadline } = req.body;
@@ -60,6 +55,12 @@ app.post('/tasks', (req, res) => {
 app.put('/tasks/:id', (req, res) => {
     const id = Number(req.params.id);
 
+    if (!Number.isInteger(id) || id <= 0) {
+    return res.status(400).json({
+        message: 'ID da tarefa inválido.'
+    });
+    }
+
     const task = db.prepare(
         'SELECT * FROM tasks WHERE id = ?'
     ).get(id);
@@ -72,6 +73,16 @@ app.put('/tasks/:id', (req, res) => {
 
     const { title, completed, deadline } = req.body;
 
+    if (
+    deadline !== undefined &&
+    deadline !== '' &&
+    (typeof deadline !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(deadline))
+    ) {
+    return res.status(400).json({
+        message: 'O prazo deve estar no formato AAAA-MM-DD.'
+    });
+    }
+
     if (title !== undefined) {
         if (typeof title !== 'string' || !title.trim()) {
             return res.status(400).json({
@@ -80,6 +91,12 @@ app.put('/tasks/:id', (req, res) => {
         }
 
         task.title = title.trim();
+    }
+
+    if (deadline && !/^\d{4}-\d{2}-\d{2}$/.test(deadline)) {
+    return res.status(400).json({
+        message: 'O prazo deve estar no formato AAAA-MM-DD.'
+    });
     }
 
     if (completed !== undefined) {
@@ -120,6 +137,12 @@ app.put('/tasks/:id', (req, res) => {
 // Excluir uma tarefa
 app.delete('/tasks/:id', (req, res) => {
     const id = Number(req.params.id);
+
+    if (!Number.isInteger(id) || id <= 0) {
+    return res.status(400).json({
+        message: 'ID da tarefa inválido.'
+    });
+    }
 
     const result = db.prepare(
         'DELETE FROM tasks WHERE id = ?'
