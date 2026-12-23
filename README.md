@@ -37,7 +37,7 @@ O TaskFlow permite organizar atividades, acompanhar prazos e controlar tarefas p
 ### 1. Clonar o repositório
 
 ```bash
-git clone [URL_DO_REPOSITORIO](https://github.com/enzogregoriodev/TaskFlow)
+git clone (https://github.com/enzogregoriodev/TaskFlow)
 ```
 
 ### 2. Iniciar o backend
