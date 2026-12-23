@@ -118,3 +118,7 @@ O banco de dados é criado automaticamente quando o backend é iniciado.
 **Enzo Gregorio Soares Costa**
 
 Projeto desenvolvido como parte dos estudos práticos em desenvolvimento web, com foco em React, Node.js, integração entre frontend e backend e persistência de dados.
+
+## Capturas de tela
+
+![TaskFlow - Dashboard](screenshots/taskflow-dashboard.png)
