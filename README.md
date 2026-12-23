@@ -37,7 +37,8 @@ O TaskFlow permite organizar atividades, acompanhar prazos e controlar tarefas p
 ### 1. Clonar o repositório
 
 ```bash
-git clone (https://github.com/enzogregoriodev/TaskFlow)
+git clone https://github.com/enzogregoriodev/TaskFlow.git
+cd TaskFlow
 ```
 
 ### 2. Iniciar o backend
@@ -52,7 +53,7 @@ O backend será executado na porta 3000.
 
 ### 3. Iniciar o frontend
 
-Em outro terminal:
+Em outro terminal, a partir da pasta TaskFlow:
 
 ```bash
 cd frontend
@@ -61,7 +62,6 @@ npm run dev
 ```
 
 Acesse: http://localhost:5173/
-
 ## Banco de dados
 
 O projeto utiliza SQLite para armazenar as tarefas, preservando os dados mesmo após reiniciar o servidor.
